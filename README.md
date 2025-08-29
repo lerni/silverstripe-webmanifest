@@ -12,8 +12,8 @@ composer require lerni/silverstripe-webmanifest
 
 ## Requirements
 
--   silverstripe/framework ^4 || ^5
--   silverstripe/siteconfig ^4 || ^5
+-   silverstripe/framework ^6
+-   silverstripe/siteconfig ^6
 
 ### Suggested
 

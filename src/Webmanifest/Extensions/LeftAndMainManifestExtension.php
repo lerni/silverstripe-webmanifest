@@ -7,7 +7,7 @@ use SilverStripe\View\Requirements;
 
 class LeftAndMainManifestExtension extends Extension
 {
-    public function onBeforeInit()
+    protected function onInit(): void
     {
         Requirements::insertHeadTags('<link rel="manifest" href="/site.webmanifest">');
     }

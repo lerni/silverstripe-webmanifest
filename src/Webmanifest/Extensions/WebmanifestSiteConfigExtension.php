@@ -2,20 +2,19 @@
 
 namespace Kraftausdruck\Webmanifest\Extensions;
 
+use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\TextField;
-use SilverStripe\ORM\DataExtension;
 use SilverStripe\Core\Config\Config;
 use Kraftausdruck\Webmanifest\Webmanifest;
 use TractorCow\Colorpicker\Forms\ColorField;
 use JonoM\SilverStripeTextTargetLength\TextTargetLengthExtension;
 
-class WebmanifestSiteConfigExtension extends DataExtension
+class WebmanifestSiteConfigExtension extends Extension
 {
 
-    static function add_to_class($class, $extensionClass, $args = null)
+    public static function add_to_class($class, $extensionClass, $args = null): void
     {
-
         $db = [];
         $manifestFields = Webmanifest::WebmanifestFieldsConfig();
 
@@ -30,7 +29,7 @@ class WebmanifestSiteConfigExtension extends DataExtension
         // parent::add_to_class($class, $extensionClass, $args);
     }
 
-    public function updateCMSFields(FieldList $fields)
+    protected function updateCMSFields(FieldList $fields): void
     {
         $manifestFields = Webmanifest::WebmanifestFieldsConfig();
         $tab = Config::inst()->get('Kraftausdruck\Webmanifest\Webmanifest', 'tab');

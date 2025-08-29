@@ -21,7 +21,7 @@ class Webmanifest extends Controller
      *
      * @return HTTPResponse
      */
-    public function index()
+    public function index(): HTTPResponse
     {
         return HTTPResponse::create(
             json_encode($this->WebmanifestArray()),
@@ -32,7 +32,7 @@ class Webmanifest extends Controller
         );
     }
 
-    public static function WebmanifestFieldsConfig()
+    public static function WebmanifestFieldsConfig(): array
     {
         $config = self::config()->get('fields');
         $configkeys = array_keys($config);
@@ -47,7 +47,7 @@ class Webmanifest extends Controller
         return $dbfields;
     }
 
-    public function WebmanifestArray()
+    public function WebmanifestArray(): array
     {
         $mergedResult = [];
         $currentSiteConfig = SiteConfig::current_site_config();
@@ -76,7 +76,7 @@ class Webmanifest extends Controller
         return $mergedResult;
     }
 
-    public static function camelize($input, $separator = '_')
+    public static function camelize(string $input, string $separator = '_'): string
     {
         return str_replace($separator, '', ucwords($input, $separator));
     }

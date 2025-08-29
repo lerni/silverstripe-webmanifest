@@ -11,7 +11,7 @@ use Kraftausdruck\Webmanifest\Webmanifest;
 
 class WebmanifestPageExtension extends Extension
 {
-    public function contentControllerInit($controller)
+    protected function contentControllerInit($controller): void
     {
         Requirements::insertHeadTags('<link rel="manifest" href="/site.webmanifest">');
 
